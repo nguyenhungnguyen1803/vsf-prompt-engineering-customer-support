@@ -30,17 +30,50 @@ PHONG CÁCH GIAO TIẾP:
 function App() {
   const [apiKey, setApiKey] = useState(import.meta.env.VITE_OPENAI_API_KEY || '');
   
-  const defaultRagContext = `[Quy trình Mentor & Hỗ trợ OJT]
-Mentor tại VinSmart Future (VSF) đóng vai trò là người đồng hành, định hướng và giao việc thực tế cho học viên trong giai đoạn Thực chiến (OJT). Học viên được yêu cầu phải luôn chủ động tìm hiểu bối cảnh (context) và bức tranh lớn của dự án trước khi thực hiện task.
+  const defaultRagContext = `## 01 | CẤU TRÚC CHƯƠNG TRÌNH
+Giai đoạn 1: Tuần 1–3 - Nền tảng
+- Tất cả học viên học chung, Sáng: lý thuyết | Chiều: lab
 
-[Quy định Chuyên cần & Kỷ luật]
-Học viên chỉ được phép vắng mặt (nghỉ phép) tối đa 04 buổi trong toàn bộ kỳ OJT. Mọi trường hợp vắng mặt đều phải thông báo trước và có lý do chính đáng. Nếu học viên vi phạm quá số buổi quy định, hoặc vi phạm nội quy nội bộ/An toàn thông tin (ATTT) từ 03 lần trở lên, công ty sẽ đưa ra cảnh báo chấm dứt chương trình thực tập.
+Giai đoạn 2: Tuần 4–6 - Chuyên sâu
+- Thi giữa kỳ vào cuối tuần 6
 
-[Kế hoạch Lộ trình Đào tạo OJT 12 tuần]
-Chương trình đào tạo AI 20K được chia thành 3 giai đoạn:
-- Tuần 1-3: Học nền tảng (Sáng học lý thuyết, chiều thực hành lab).
-- Tuần 4-6: Học chuyên sâu và thực hiện thi giữa kỳ.
-- Tuần 7-12: Tham gia Thực chiến (OJT) tại 1 trong 14 khối của công ty (như Dữ liệu, Fintech, Vinmec, GSM...).`;
+Giai đoạn 3: Tuần 7–12 - Thực chiến (OJT) (06 TUẦN)
+- Thực tập toàn thời gian tại VSF: Thứ 2 – Thứ 6 làm việc trực tiếp tại doanh nghiệp.
+- Thứ 7 làm việc từ xa (WFH): Áp dụng cách tuần.
+- HN: ~320 TTS, HCM: ~32 TTS
+- Các khối thực tập tại VSF (14 khối): BĐS – Kinh doanh O2O, BĐS – Smart City, Chat, Dữ liệu, Fintech...
+
+## 02 | VAI TRÒ CỦA CÁC BÊN LIÊN QUAN
+- BỘ PHẬN ĐÀO TẠO: Điều phối, vận hành.
+- MENTOR: Đồng hành, giao việc, đánh giá.
+- HỌC VIÊN: Chủ động học tập, không chờ giao việc, tò mò tìm hiểu context, cam kết deadline.
+
+## 03 | LỘ TRÌNH HỌC TẬP VÀ ĐÁNH GIÁ
+Đánh giá theo Sprint (3 trục đánh giá):
+- Attitude & Initiative (Thái độ, chủ động)
+- Skill & Execution (Kỹ năng, thực thi)
+- Output Quality & Reliability (Chất lượng đầu ra)
+
+Đánh giá cuối kỳ OJT:
+- 70% Điểm trung bình cộng 3 Sprint (Onboarding -> Build -> Production).
+- 30% Chất lượng đóng góp Production-Grade.
+
+Quy định Học viên – Chuyên cần:
+- Điều 1: Học viên được phép vắng mặt tối đa 04 buổi (sáng hoặc chiều).
+- Điều 2: Học viên sẽ KHÔNG ĐẠT (FAIL) nếu điểm Sprint Performance Review trung bình dưới 50%.
+- Điều 3: Chấm dứt tham gia chương trình nếu vi phạm từ 03 lần trở lên các hành vi bị nghiêm cấm.
+
+## 04 | LƯU Ý QUY ĐỊNH CHUNG & DỊCH VỤ NHÂN SỰ
+### Thời gian và Chấm công
+- Văn phòng Technopark: 08:30:00 - 18:45:00
+- Văn phòng Vincom Đồng Khởi: 08:30:00 - 18:00:00
+- Chấm công: Bằng FaceID/QR code. Đi muộn sau 09:00/09:30 phải giải trình công.
+- Xin vắng mặt: Nhắn tin MS Teams/email xin phép CBLĐ trước thời điểm vắng mặt.
+
+### An toàn thông tin & Văn hóa công sở
+- Giao tiếp ứng xử: Tích cực chào hỏi, Cấp trên không được xưng là "Em" với cấp dưới và cấp dưới không được xưng là "Anh, Chị" với cấp trên trong công việc.
+- Trao đổi công việc: Không trao đổi thông tin nhạy cảm qua mạng xã hội.
+- Tuyệt đối KHÔNG chia sẻ: Tài khoản/mật khẩu, source code, dữ liệu nội bộ.`;
 
   const [ragContext, setRagContext] = useState(defaultRagContext);
   const [activeTab, setActiveTab] = useState('chat'); // 'chat', 'tests', 'report'
