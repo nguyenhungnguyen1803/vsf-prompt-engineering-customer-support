@@ -7,15 +7,21 @@ export default function PromptEditor({ apiKey, setApiKey, ragContext, setRagCont
       
       <div className="input-group">
         <label className="input-label" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <Key size={16} /> OpenAI API Key
+          <Key size={16} /> Model AI
         </label>
-        <input 
-          type="password" 
-          className="input-field" 
-          placeholder="sk-..." 
-          value={apiKey}
-          onChange={(e) => setApiKey(e.target.value)}
-        />
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '0.75rem 1rem',
+          background: 'var(--bg-color-secondary)',
+          borderRadius: 'var(--radius-md)',
+          border: '1px solid var(--border-color)',
+          fontSize: '0.875rem'
+        }}>
+          <span style={{ fontWeight: 600 }}>gpt-4o-mini</span>
+          <span style={{ fontSize: '0.7rem', padding: '0.2rem 0.5rem', background: 'rgba(16, 185, 129, 0.2)', color: '#10b981', borderRadius: '4px' }}>ENV Secure</span>
+        </div>
       </div>
 
       <div style={{ 
